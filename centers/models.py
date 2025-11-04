@@ -7,6 +7,7 @@ class Center(models.Model):
     District = models.CharField(max_length=255)
     RD_office = models.CharField(max_length=255)
     Officer_in_charge = models.CharField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
     class Meta:

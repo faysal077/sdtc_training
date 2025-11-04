@@ -27,7 +27,7 @@ class BatchForm(forms.ModelForm):
             "Fiscal_year": forms.TextInput(attrs={
                 "class": "form-control",
                 "readonly": "readonly",
-                "placeholder": "Auto-calculated (June–July)"
+                "placeholder": "Auto-calculated (e.g., 2025-2026)"
             }),
 
             "Participant_target": forms.NumberInput(attrs={"class": "form-control"}),

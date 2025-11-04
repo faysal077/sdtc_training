@@ -3,7 +3,7 @@ from .models import Inventory
 
 @admin.register(Inventory)
 class InventoryAdmin(admin.ModelAdmin):
-    list_display = ('id', 'center_id', 'name', 'category', 'condition', 'quantity')
+    list_display = ('id', 'center_id', 'name', 'category', 'condition', 'quantity', 'created_at')
     search_fields = ('name', 'category', 'condition')
     list_filter = ('category', 'condition')
     ordering = ('id',)

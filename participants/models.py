@@ -10,6 +10,10 @@ class Participant(models.Model):
         ("Male", "Male"),
         ("Female", "Female"),
     ]
+    Employment_Status_CHOICES = [
+        ("Employed", "Employed"),
+        ("Unemployed", "Unemployed"),
+    ]
 
     center_id = models.ForeignKey(Center, on_delete=models.CASCADE)
     course_id = models.ForeignKey(Course, on_delete=models.CASCADE)
@@ -23,7 +27,8 @@ class Participant(models.Model):
     email = models.EmailField(blank=True, null=True)
     educational_qualification = models.CharField(max_length=255, blank=True, null=True)
     date_of_birth = models.DateField()
-    job_status = models.CharField(max_length=255, default="Unemployed")
+    job_status = models.CharField(max_length=255, choices=Employment_Status_CHOICES)
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
     class Meta:
@@ -43,6 +48,7 @@ class JobHistory(models.Model):
     start_date = models.DateField()
     end_date = models.DateField(blank=True, null=True)
     currently_employed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = "JobHistory_table"

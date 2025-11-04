@@ -13,6 +13,7 @@ class InstructorAdmin(admin.ModelAdmin):
         'education',
         'contract_start_date',
         'contract_end_date',
+        'created_at',
     )
 
     search_fields = ('designation', 'type', 'email')

@@ -9,6 +9,7 @@ class PersonalInfo(models.Model):
     office = models.CharField(max_length=255)
     contact_number = models.CharField(max_length=255)
     email = models.EmailField()
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
     class Meta:

@@ -99,7 +99,7 @@
                 </div>
             {% endfor %}
 
-            <button type="submit">💾 Save Batch</button>
+            <button href="{% url 'batches:batch_list' %}" type="submit">💾 Save Batch</button>
             <a href="{% url 'batches:batch_list' %}">↩️ Back</a>
         </form>
     </div>

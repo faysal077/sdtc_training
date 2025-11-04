@@ -5,7 +5,8 @@ class Course(models.Model):
     Center_id = models.IntegerField()
     Course_name = models.CharField(max_length=255)
     Course_duration = models.CharField(max_length=255)
-    Batch_number = models.IntegerField()
+    Batch_number = models.IntegerField(default=0)  # ✅ set default 0
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
     class Meta:

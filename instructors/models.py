@@ -11,6 +11,7 @@ class Instructor(models.Model):
     education = models.CharField(max_length=255, blank=True, null=True)
     contract_start_date = models.DateField()
     contract_end_date = models.DateField()
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
     def __str__(self):

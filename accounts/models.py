@@ -22,6 +22,7 @@ class Account(AbstractBaseUser, PermissionsMixin):
     center = models.ForeignKey(Center, on_delete=models.CASCADE, null=True, blank=True)
     is_staff = models.BooleanField(default=False)  # required for Django admin
     is_superuser = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
     objects = AccountManager()

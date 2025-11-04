@@ -6,7 +6,7 @@ from .models import Account
 @admin.register(Account)
 class AccountAdmin(UserAdmin):
     # Fields to display in the admin list
-    list_display = ("username", "center", "is_staff", "is_superuser")
+    list_display = ("username", "center", "is_staff", "is_superuser", 'created_at')
 
     # Fields to search
     search_fields = ("username", "center__Center_name", "center__District")

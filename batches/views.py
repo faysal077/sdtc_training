@@ -80,8 +80,8 @@ class BatchCreateView(CreateView):
         if start_date:
             fiscal_year_start = self.get_fiscal_year_start(start_date)
             fiscal_year_end = fiscal_year_start + 1
-            # Store in readable format like "2024–2025"
-            form.instance.Fiscal_year = datetime(fiscal_year_start, 7, 1, 0, 0, 0)
+            # Store as string "2024–2025"
+            form.instance.Fiscal_year = f"{fiscal_year_start}–{fiscal_year_end}"
 
         self.object = form.save()
 

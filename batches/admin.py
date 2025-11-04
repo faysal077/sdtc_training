@@ -16,6 +16,7 @@ class BatchAdmin(admin.ModelAdmin):
         'Proposed_end_date',
         'Actual_start_date',
         'Actual_end_date',
+        'created_at',
     )
 
     # Enable search functionality

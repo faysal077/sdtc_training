@@ -11,6 +11,7 @@ class CenterAdmin(admin.ModelAdmin):
         "District",
         "RD_office",
         "Officer_in_charge",
+        "created_at",
     )
     search_fields = ("Center_name", "District", "RD_office")
     list_filter = ("District", "RD_office")

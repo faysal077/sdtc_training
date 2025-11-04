@@ -25,9 +25,15 @@ SECRET_KEY = 'django-insecure-u)uk14*o$bf4x8x1x3gf846q!(ds7gqb@e5@7t8hmqyjifoqk3
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '3575d0c36cde.ngrok-free.app',
+]
 
-
+CSRF_TRUSTED_ORIGINS = [
+        'https://3575d0c36cde.ngrok-free.app',
+]
 # Application definition
 
 INSTALLED_APPS = [
@@ -46,6 +52,7 @@ INSTALLED_APPS = [
     'inventory',
     'budget',
     'personnel',
+    'widget_tweaks',
 ]
 
 MIDDLEWARE = [
@@ -127,7 +134,10 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+# TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Dhaka'       # GMT+6 for Bangladesh
+
+USE_TZ = True
 
 USE_I18N = True
 

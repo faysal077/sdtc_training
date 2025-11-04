@@ -29,6 +29,7 @@ class JobHistoryAdmin(admin.ModelAdmin):
         'start_date',
         'end_date',
         'currently_employed',
+        'created_at',
     )
     list_filter = ('currently_employed',)
     search_fields = ('company_name', 'designation', 'participant__name')
