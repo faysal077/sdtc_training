@@ -1,40 +1,42 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Batch List</title>
+    <title>Batches for {{ course.Course_name }}</title>
     <style>
         body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
         table { width: 100%; border-collapse: collapse; background: white; }
         th, td { padding: 10px; border-bottom: 1px solid #ddd; }
         th { background: #17a2b8; color: white; text-align: left; }
-        a.button { background: #17a2b8; color: white; padding: 5px 10px; text-decoration: none; border-radius: 5px; }
+        a.button { background: #17a2b8; color: white; padding: 6px 12px; text-decoration: none; border-radius: 5px; }
         a.button:hover { background: #117a8b; }
     </style>
 </head>
 <body>
-    <h2>Batch List</h2>
-    <a href="{% url 'batches:batch_add' %}" class="button">Add Batch</a>
+    <h2>Batches for Course: {{ course.Course_name }}</h2>
+
+    <a href="{% url 'batches:batch_add' %}?course_id={{ course.id }}" class="button">Add New Batch</a>
     <br><br>
+
     <table>
         <tr>
             <th>Batch ID</th>
-            <th>Course ID</th>
             <th>Fiscal Year</th>
             <th>Participant Target</th>
+            <th>Course Target</th>
             <th>Actions</th>
         </tr>
         {% for batch in batches %}
         <tr>
             <td><a href="{% url 'batches:batch_detail' batch.pk %}">{{ batch.id }}</a></td>
-            <td>{{ batch.Course_id }}</td>
             <td>{{ batch.Fiscal_year }}</td>
             <td>{{ batch.Participant_target }}</td>
+            <td>{{ batch.Course_target }}</td>
             <td>
-                <a href="{% url 'batches:batch_participants' batch.pk %}" class="button" style="background: orange;">Participants</a>
+                <a href="{% url 'batches:batch_participants' batch.pk %}" class="button" style="background: green;">Participants</a>
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="5">No batches found.</td></tr>
+        <tr><td colspan="5">No batches found for this course.</td></tr>
         {% endfor %}
     </table>
 </body>

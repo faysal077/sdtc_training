@@ -10,7 +10,7 @@
     <p><strong>Batch Number:</strong> {{ course.Batch_number }}</p>
     <p><strong>Center ID:</strong> {{ course.Center_id }}</p>
 
-    <a href="{% url 'course_edit' course.pk %}">Edit</a> |
-    <a href="{% url 'course_list' %}">Back</a>
+    <a href="{% url 'courses:course_edit' course.pk %}">Edit</a> |
+    <a href="{% url 'courses:course_list' %}">Back</a>
 </body>
 </html>

@@ -1,28 +1,31 @@
 from django import forms
 from .models import Participant, JobHistory
-
+from django import forms
+from .models import Participant
+from django import forms
+from .models import Participant
 
 class ParticipantForm(forms.ModelForm):
     class Meta:
         model = Participant
-        fields = [
-            "center_id",
-            "course_id",
-            "batch_id",
-            "name",
-            "father_name",
-            "gender",
-            "nid",
-            "birth_reg",
-            "contact_number",
-            "email",
-            "educational_qualification",
-            "date_of_birth",
-            "job_status",
-        ]
+        fields = "__all__"
         widgets = {
-            "date_of_birth": forms.DateInput(attrs={"type": "date"}),
+            "date_of_birth": forms.DateInput(
+                attrs={
+                    "type": "date",
+                    "class": "form-control",
+                    "placeholder": "Select Date of Birth",
+                }
+            ),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # ✅ Make these fields read-only or hidden
+        for field in ["center_id", "course_id", "batch_id"]:
+            self.fields[field].widget.attrs["readonly"] = True
+            self.fields[field].widget.attrs["class"] = "form-control bg-light"
 
 
 class JobHistoryForm(forms.ModelForm):

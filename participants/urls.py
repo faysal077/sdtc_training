@@ -4,6 +4,7 @@ from . import views
 app_name = "participants"
 
 urlpatterns = [
+    path("batch/<int:pk>/", views.ParticipantListView.as_view(), name="participant_list"),  # ✅ Add this line
     # AJAX add participant
     path("add/<int:batch_id>/", views.participant_add_ajax, name="participant_add_ajax"),
 

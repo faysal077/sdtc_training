@@ -69,7 +69,7 @@ class CourseUpdateView(LoginRequiredMixin, UpdateView):
 
 class CourseBatchesView(LoginRequiredMixin, View):
     login_url = '/login/'
-    template_name = "batches/batch_list.html"
+    template_name = "batches/batches_by_course.html"
 
     def get(self, request, pk):
         course = get_object_or_404(Course, pk=pk)

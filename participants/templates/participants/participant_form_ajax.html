@@ -7,8 +7,40 @@
         <div class="form-grid">
             {% for field in form %}
                 <div class="form-group">
-                    {{ field.label_tag }}
-                    {{ field }}
+                    {% if field.name == 'center_id' %}
+                        <label>Center</label>
+                        <input type="text" class="form-control bg-light"
+                               value="{{ batch.Center_id.Center_name }}" readonly>
+                        <!-- ✅ Hidden field to actually submit -->
+                        <input type="hidden" name="center_id" value="{{ batch.Center_id.id }}">
+
+                    {% elif field.name == 'course_id' %}
+                        <label>Course</label>
+                        <input type="text" class="form-control bg-light"
+                               value="{{ batch.Course_id.Course_name }}" readonly>
+                        <!-- ✅ Hidden field -->
+                        <input type="hidden" name="course_id" value="{{ batch.Course_id.id }}">
+
+                    {% elif field.name == 'batch_id' %}
+                        <label>Batch</label>
+                        <input type="text" class="form-control bg-light"
+                               value="Batch {{ batch.id }}" readonly>
+                        <!-- ✅ Hidden field -->
+                        <input type="hidden" name="batch_id" value="{{ batch.id }}">
+
+                    {% elif field.name == 'nid' %}
+                        <label>NID</label>
+                        {{ field }}
+
+                    {% elif field.name == 'birth_reg' %}
+                        <label>Birth Registration</label>
+                        {{ field }}
+
+                    {% else %}
+                        {{ field.label_tag }}
+                        {{ field }}
+                    {% endif %}
+
                     {% if field.errors %}
                         <div class="text-danger">{{ field.errors }}</div>
                     {% endif %}
@@ -17,14 +49,17 @@
         </div>
 
         <button type="submit">💾 Save Participant</button>
-        <a href="{% url 'batches:batch_participants' batch.id %}" class="btn btn-secondary mt-2">↩️ Cancel</a>
+        <a href="{% url 'participants:participant_list' batch.id %}" class="btn btn-secondary mt-2">↩️ Back</a>
     </form>
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 <script>
 document.getElementById("participantForm").addEventListener("submit", async function(event) {
     event.preventDefault();
+
     const form = event.target;
     const formData = new FormData(form);
 
@@ -35,7 +70,18 @@ document.getElementById("participantForm").addEventListener("submit", async func
             body: formData
         });
 
-        const data = await response.json();
+        // ✅ Debug logs
+        console.log("Response status:", response.status);
+        const text = await response.text();
+        console.log("Response text:", text);
+
+        // Try to parse JSON safely
+        let data;
+        try {
+            data = JSON.parse(text);
+        } catch (jsonErr) {
+            throw new Error("Response was not valid JSON. Server returned: " + text.slice(0, 300));
+        }
 
         if (data.success) {
             Toastify({
@@ -43,29 +89,46 @@ document.getElementById("participantForm").addEventListener("submit", async func
                 backgroundColor: "linear-gradient(to right, #00b09b, #96c93d)",
                 duration: 3000
             }).showToast();
+
+            // ✅ Reset form and redirect after success
             form.reset();
-            window.location.href = "{% url 'batches:batch_participants' batch.id %}";
+            setTimeout(() => {
+                window.location.href = "{% url 'batches:batch_participants' batch.id %}";
+            }, 1000);
+
         } else {
+            // ❌ Handle validation errors or failed save
             let errors = "";
-            for (const [key, val] of Object.entries(data.errors)) {
-                errors += `${key}: ${val.join(", ")}\n`;
+
+            if (data.errors) {
+                for (const [key, val] of Object.entries(data.errors)) {
+                    errors += `${key}: ${val.join(", ")}\n`;
+                }
+            } else if (data.form_html) {
+                errors = "⚠️ Please check the form fields and try again.";
+                console.log("Form HTML (debug):", data.form_html);
+            } else {
+                errors = "⚠️ Unknown server error occurred.";
             }
+
             Toastify({
                 text: errors,
                 backgroundColor: "linear-gradient(to right, #ff5f6d, #ffc371)",
                 duration: 5000
             }).showToast();
         }
+
     } catch (error) {
-        console.error("Error:", error);
+        console.error("Error occurred:", error);
         Toastify({
-            text: "❌ Something went wrong!",
-            backgroundColor: "red",
-            duration: 3000
+            text: "❌ A network or server error occurred.",
+            backgroundColor: "linear-gradient(to right, #ff5f6d, #ffc371)",
+            duration: 5000
         }).showToast();
     }
 });
 </script>
+
 
 <style>
 .card {
@@ -74,7 +137,7 @@ document.getElementById("participantForm").addEventListener("submit", async func
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     padding: 20px;
     width: 100%;
-    max-width: 900px;
+    max-width: 1100px;
     margin: auto;
 }
 
@@ -89,7 +152,7 @@ h2 {
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr); /* ✅ 3 fields per row */
     gap: 20px;
 }
 

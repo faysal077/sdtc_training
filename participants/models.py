@@ -26,7 +26,7 @@ class Participant(models.Model):
     contact_number = models.CharField(max_length=20, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
     educational_qualification = models.CharField(max_length=255, blank=True, null=True)
-    date_of_birth = models.DateField()
+    date_of_birth = models.DateField(null=True, blank=True)
     job_status = models.CharField(max_length=255, choices=Employment_Status_CHOICES)
     created_at = models.DateTimeField(auto_now_add=True)
 

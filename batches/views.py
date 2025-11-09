@@ -15,25 +15,40 @@ from django.views import View
 from participants.models import Participant
 from .models import Batch
 
+# class BatchByCourseView(ListView):
+#     model = Batch
+#     template_name = "batches/batch_list_not_in_use.html"
+#     context_object_name = "batches"
+#     ordering = ["-id"]
+#
+#     def get_queryset(self):
+#         self.course = get_object_or_404(Course, pk=self.kwargs['course_id'])
+#         return Batch.objects.filter(Course_id=self.course.id).order_by('-Fiscal_year')
+#
+#     def get_context_data(self, **kwargs):
+#         context = super().get_context_data(**kwargs)
+#         context['course'] = self.course
+#         return context
 class BatchByCourseView(ListView):
     model = Batch
-    template_name = "batches/batches_by_course.html"
+    template_name = "batches/batch_list_not_in_use.html"
     context_object_name = "batches"
     ordering = ["-id"]
 
     def get_queryset(self):
-        self.course = get_object_or_404(Course, pk=self.kwargs['course_id'])
-        return Batch.objects.filter(Course_id=self.course.id).order_by('-Fiscal_year')
+        # Filter batches only for this course
+        self.course = get_object_or_404(Course, pk=self.kwargs["course_id"])
+        return Batch.objects.filter(Course_id=self.course).order_by("-Fiscal_year")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['course'] = self.course
+        context["course"] = self.course
         return context
 
 
 class BatchListView(ListView):
     model = Batch
-    template_name = "batches/batch_list.html"
+    template_name = "batches/batches_by_course.html"
     context_object_name = "batches"
     ordering = ["-Fiscal_year"]
 

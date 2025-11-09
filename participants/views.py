@@ -62,23 +62,36 @@ def participant_add_ajax(request, batch_id):
         if form.is_valid():
             participant = form.save(commit=False)
             participant.batch_id = batch
-            participant.course_id = batch.Course_id  # ✅ Correct field name
+            participant.course_id = batch.Course_id
+            participant.center_id = batch.Center_id
             participant.save()
 
             participants = Participant.objects.filter(batch_id=batch)
-            html = render_to_string("participants/participant_table.html", {"participants": participants})
+            html = render_to_string(
+                "participants/participant_list.html",
+                {"participants": participants, "batch": batch},
+                request=request
+            )
             return JsonResponse({"success": True, "html": html})
         else:
-            form_html = render_to_string("participants/participant_form.html", {"form": form}, request=request)
-            return JsonResponse({"success": False, "form_html": form_html})
+            return JsonResponse({
+                "success": False,
+                "errors": form.errors,
+            })
 
     else:
-        # GET request → return form HTML
-        form = ParticipantForm(initial={"batch_id": batch.id, "course_id": batch.Course_id.id})
+        form = ParticipantForm(initial={
+            "batch_id": batch.id,
+            "course_id": batch.Course_id.id,
+            "center_id": batch.Center_id.id,
+        })
         return render(request, "participants/participant_form_ajax.html", {
             "form": form,
             "batch": batch
         })
+
+
+
 
 
 # --------------------------
