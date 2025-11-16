@@ -1,10 +1,12 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.views.generic import ListView, DetailView, UpdateView
-from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, UpdateView, CreateView, DeleteView
+from django.urls import reverse_lazy, reverse
 from django.http import JsonResponse
 from django.template.loader import render_to_string
 from django.views import View
-
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.urls import reverse
 from batches.models import Batch
 from .models import Participant, JobHistory
 from .forms import ParticipantForm, JobHistoryForm
@@ -94,11 +96,66 @@ def participant_add_ajax(request, batch_id):
 
 
 
+
 # --------------------------
 # Job History (placeholder)
 # --------------------------
-class JobHistoryCreateView:
-    pass
+class JobHistoryListView(View):
+    template_name = "participants/job_history_list.html"
+
+    def get(self, request, participant_id):
+        participant = get_object_or_404(Participant, pk=participant_id)
+        histories = participant.job_histories.order_by("-start_date")
+
+        return render(request, self.template_name, {
+            "participant": participant,
+            "histories": histories
+        })
+
+
+class JobHistoryCreateView(CreateView):
+    model = JobHistory
+    form_class = JobHistoryForm
+    template_name = "participants/job_history_form.html"
+
+    def form_valid(self, form):
+        participant_id = self.kwargs["participant_id"]
+        participant = get_object_or_404(Participant, pk=participant_id)
+
+        form.instance.participant = participant
+
+        # If AJAX request -> return JSON instead of redirect
+        if self.request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            instance = form.save()
+            return JsonResponse({"success": True})
+
+        return super().form_valid(form)
+
+    def form_invalid(self, form):
+        # Return AJAX errors
+        if self.request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            return JsonResponse({"success": False, "errors": form.errors}, status=400)
+
+        return super().form_invalid(form)
+
+    def get_success_url(self):
+        return reverse("participants:job_history", kwargs={"participant_id": self.kwargs["participant_id"]})
+
+class JobHistoryUpdateView(UpdateView):
+    model = JobHistory
+    form_class = JobHistoryForm
+    template_name = "participants/job_history_form.html"
+
+    def get_success_url(self):
+        return reverse("participants:job_history", kwargs={"participant_id": self.object.participant.id})
+
+
+class JobHistoryDeleteView(DeleteView):
+    model = JobHistory
+    template_name = "participants/job_history_confirm_delete.html"
+
+    def get_success_url(self):
+        return reverse("participants:job_history", kwargs={"participant_id": self.object.participant.id})
 
 
 # --------------------------

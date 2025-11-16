@@ -28,6 +28,7 @@
             <th>Contact</th>
             <th>Email</th>
             <th>Job Status</th>
+            <th>Job History</th>
         </tr>
         {% for p in participants %}
         <tr>
@@ -38,6 +39,11 @@
             <td>{{ p.contact_number }}</td>
             <td>{{ p.email }}</td>
             <td>{{ p.job_status }}</td>
+            <td>
+                <a href="{% url 'participants:job_history' p.id %}" class="button">
+                    📘 Job History
+                </a>
+            </td>
         </tr>
         {% empty %}
         <tr><td colspan="7">No participants found for this batch.</td></tr>

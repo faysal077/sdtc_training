@@ -28,11 +28,11 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    '3575d0c36cde.ngrok-free.app',
+    '3d361fc4d26c.ngrok-free.app',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-        'https://3575d0c36cde.ngrok-free.app',
+        'https://3d361fc4d26c.ngrok-free.app',
 ]
 # Application definition
 
@@ -53,6 +53,8 @@ INSTALLED_APPS = [
     'budget',
     'personnel',
     'widget_tweaks',
+    'crispy_forms',
+    'crispy_bootstrap5',
 ]
 
 MIDDLEWARE = [
@@ -160,6 +162,8 @@ AUTHENTICATION_BACKENDS = [
     # 'accounts.backends.CustomBackend',
 
 ]
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
 
 
 AUTH_USER_MODEL = 'accounts.Account'
