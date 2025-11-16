@@ -1,37 +1,171 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Dashboard</h1>
 
+<h1 class="mb-4">Dashboard</h1>
+
+<!-- ============================== -->
+<!-- ADMIN SECTION WITH DROPDOWN    -->
+<!-- ============================== -->
 {% if role == "admin" %}
-  <h3>Admin Dashboard — All Centers</h3>
-  <table border="1" cellpadding="5">
-    <tr><th>Center Name</th><th>District</th></tr>
-    {% for c in centers %}
-      {% if c.center %}
-        <tr><td>{{ c.center.Center_name }}</td><td>{{ c.center.District }}</td></tr>
-      {% endif %}
-    {% endfor %}
-  </table>
+<h3 class="mb-3">Admin Dashboard</h3>
 
-{% elif role == "user" %}
-  <h3>Welcome {{ center_name }}</h3>
-  <p><strong>District:</strong> {{ district }}</p>
-  <div class="row">
+<!-- Center Selection Dropdown -->
+<form method="GET" class="mb-4" style="max-width: 300px;">
+    <label class="form-label"><strong>Select Center:</strong></label>
+    <select name="center_id" onchange="this.form.submit()" class="form-select">
+        <option value="all" {% if selected_center == "all" %}selected{% endif %}>All Centers</option>
+        {% for c in centers %}
+        <option value="{{ c.id }}" {% if selected_center|add:"0" == c.id %}selected{% endif %}>
+            {{ c.Center_name }}
+        </option>
+        {% endfor %}
+    </select>
+</form>
+
+<!-- Chart Containers -->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Participants Per Year</h5>
+            <canvas id="participantsYearChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Gender Distribution</h5>
+            <canvas id="genderChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Course-wise Participants</h5>
+            <canvas id="courseChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Employment Ratio</h5>
+            <canvas id="employmentChart"></canvas>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+<!-- ============================== -->
+<!-- USER SECTION                   -->
+<!-- ============================== -->
+{% if role == "user" %}
+<h3>Welcome {{ center_name }}</h3>
+<p><strong>District:</strong> {{ district }}</p>
+
+<div class="row mb-4">
     <div class="col-md-3">
-      <a href="{% url 'courses:course_list' %}" class="btn btn-primary w-100 py-4">Course Management</a>
+        <a href="{% url 'courses:course_list' %}" class="btn btn-primary w-100 py-4">Course Management</a>
     </div>
     <div class="col-md-3">
-      <a href="{% url 'instructors:list' %}" class="btn btn-success w-100 py-4">Instructor</a>
+        <a href="{% url 'instructors:list' %}" class="btn btn-success w-100 py-4">Instructor</a>
     </div>
     <div class="col-md-3">
-      <a href="{% url 'budget:list' %}" class="btn btn-warning w-100 py-4">Budget</a>
+        <a href="{% url 'budget:list' %}" class="btn btn-warning w-100 py-4">Budget</a>
     </div>
     <div class="col-md-3">
-      <a href="{% url 'inventory:list' %}" class="btn btn-info w-100 py-4">Inventory</a>
+        <a href="{% url 'inventory:list' %}" class="btn btn-info w-100 py-4">Inventory</a>
     </div>
-  </div>
+</div>
+
+<!-- User Charts -->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Participants Per Year</h5>
+            <canvas id="participantsYearChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Gender Distribution</h5>
+            <canvas id="genderChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Course-wise Participants</h5>
+            <canvas id="courseChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow p-3">
+            <h5 class="text-center">Employment Ratio</h5>
+            <canvas id="employmentChart"></canvas>
+        </div>
+    </div>
+</div>
 {% endif %}
 
 <a href="{% url 'logout' %}" class="btn btn-danger mt-4">Logout</a>
+
+<!-- ============================== -->
+<!-- Chart.js SCRIPT                -->
+<!-- ============================== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+/* Participants Per Year */
+new Chart(document.getElementById("participantsYearChart"), {
+    type: "line",
+    data: {
+        labels: {{ year_labels|safe }},
+        datasets: [{
+            label: "Participants",
+            data: {{ year_values|safe }},
+            borderWidth: 3
+        }]
+    }
+});
+
+/* Gender Distribution */
+new Chart(document.getElementById("genderChart"), {
+    type: "bar",
+    data: {
+        labels: ["Male", "Female"],
+        datasets: [{
+            data: [{{ male }}, {{ female }}],
+        }]
+    }
+});
+
+/* Course-wise */
+new Chart(document.getElementById("courseChart"), {
+    type: "bar",
+    data: {
+        labels: {{ course_labels|safe }},
+        datasets: [{
+            data: {{ course_values|safe }},
+        }]
+    }
+});
+
+/* Employment Status */
+new Chart(document.getElementById("employmentChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Employed", "Unemployed"],
+        datasets: [{
+            data: [{{ employed }}, {{ unemployed }}],
+        }]
+    }
+});
+</script>
 
 {% endblock %}
